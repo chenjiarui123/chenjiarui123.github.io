@@ -1,0 +1,32 @@
+---
+import { siteConfig } from "../config";
+---
+
+<section id="contact" class="px-6 py-16 sm:px-10 md:px-16 lg:px-24">
+  <div class="mx-auto max-w-6xl rounded-[2rem] border border-black/5 bg-white px-8 py-10 shadow-[0_18px_70px_rgba(15,23,42,0.06)] md:px-10">
+    <p class="font-mono text-sm uppercase tracking-[0.28em] text-teal-700">
+      Contact
+    </p>
+    <h2 class="mt-4 text-3xl font-bold text-gray-900 sm:text-4xl">保持联系</h2>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-gray-600">
+      {siteConfig.contact}
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a
+        href={siteConfig.social.github}
+        target="_blank"
+        rel="noreferrer"
+        class="rounded-full bg-teal-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
+      >
+        GitHub
+      </a>
+      <a
+        href={`mailto:${siteConfig.social.email}`}
+        class="rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-800 transition-colors hover:border-gray-900 hover:text-gray-900"
+      >
+        {siteConfig.social.email}
+      </a>
+    </div>
+  </div>
+</section>

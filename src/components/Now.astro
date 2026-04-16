@@ -1,0 +1,21 @@
+---
+import { siteConfig } from "../config";
+---
+
+<section id="now" class="px-6 py-16 sm:px-10 md:px-16 lg:px-24">
+  <div class="mx-auto grid max-w-6xl gap-10 rounded-[2rem] bg-gray-900 px-8 py-10 text-white shadow-[0_24px_80px_rgba(15,23,42,0.18)] md:grid-cols-[220px_minmax(0,1fr)] md:px-10">
+    <div>
+      <p class="font-mono text-sm uppercase tracking-[0.28em] text-teal-300">Now</p>
+      <h2 class="mt-4 text-3xl font-bold">我现在在做什么</h2>
+    </div>
+    <div class="grid gap-4">
+      {
+        siteConfig.now.map((item) => (
+          <div class="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-base leading-8 text-gray-100">
+            {item}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

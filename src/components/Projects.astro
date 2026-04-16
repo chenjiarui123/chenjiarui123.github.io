@@ -1,0 +1,56 @@
+---
+import { siteConfig } from "../config";
+---
+
+<section id="projects" class="px-6 py-16 sm:px-10 md:px-16 lg:px-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-2xl">
+      <p class="font-mono text-sm uppercase tracking-[0.28em] text-teal-700">
+        Selected Work
+      </p>
+      <h2 class="mt-4 text-3xl font-bold text-gray-900 sm:text-4xl">
+        先放真正能代表我的东西
+      </h2>
+      <p class="mt-5 text-lg leading-8 text-gray-600">
+        这里不会堆一大串空泛案例。哪怕作品少一点，也要尽量让每个条目都说得清楚。
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      {
+        siteConfig.projects.map((project, index) => {
+          const Card = project.link ? "a" : "article";
+          const cardProps = project.link
+            ? { href: project.link, target: "_blank", rel: "noreferrer" }
+            : {};
+
+          return (
+            <Card
+              {...cardProps}
+              class={`group rounded-[1.75rem] border border-black/5 p-7 shadow-[0_18px_70px_rgba(15,23,42,0.05)] transition-all ${
+                project.link
+                  ? "bg-white hover:-translate-y-1 hover:shadow-[0_22px_90px_rgba(15,23,42,0.1)]"
+                  : "bg-stone-100/80"
+              }`}
+            >
+              <p class="font-mono text-sm uppercase tracking-[0.22em] text-gray-400">
+                0{index + 1}
+              </p>
+              <h3 class="mt-5 text-2xl font-bold text-gray-900">{project.name}</h3>
+              <p class="mt-4 text-base leading-8 text-gray-600">
+                {project.description}
+              </p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                {project.skills.map((skill) => (
+                  <span class="rounded-full bg-gray-900 px-3 py-1 text-xs font-medium text-white">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </Card>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

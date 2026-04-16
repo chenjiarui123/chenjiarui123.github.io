@@ -1,0 +1,26 @@
+---
+import { siteConfig } from "../config";
+---
+
+<header
+  id="header"
+  class="sticky top-0 z-50 hidden border-b border-black/5 bg-stone-50/85 backdrop-blur md:block"
+>
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-8 py-4">
+    <a href="#hero" class="font-mono text-sm uppercase tracking-[0.24em] text-gray-700">
+      {siteConfig.name}
+    </a>
+    <ul class="flex items-center gap-8 text-sm font-medium text-gray-600">
+      <li><a href="#about" class="transition-colors hover:text-gray-900">关于</a></li>
+      <li><a href="#projects" class="transition-colors hover:text-gray-900">作品</a></li>
+      <li><a href="#now" class="transition-colors hover:text-gray-900">Now</a></li>
+      <li><a href="#contact" class="transition-colors hover:text-gray-900">联系</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
